@@ -10,6 +10,6 @@ int main() {
   Checks alt=audit_names(std::vector<std::string>{"README.rst","LICENCE.txt"});
   assert(alt.readme && alt.license && !alt.gitignore);
   Checks partial=audit_names(std::vector<std::string>{"readme.md",".gitignore"});
-  assert(!partial.readme && partial.gitignore); // exact, case-sensitive names mirror the Python directory-entry check
+  assert(partial.readme && partial.gitignore); // ASCII case-folding mirrors the Python implementation
   return 0;
 }
