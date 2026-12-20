@@ -4,4 +4,4 @@ The existing Python CLI remains the complete filesystem auditor and retains JSON
 
 Build and test with `cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure`.
 
-The C++ check is case-sensitive, matching the Python implementation's filename comparisons. It only checks the supported root-level README, .gitignore and license names. It does not recurse, follow symlinks, or validate file contents. No filesystem mutation occurs.
+The C++ check ASCII-case-folds candidate names, matching the Python implementation's case-folded directory-entry comparisons. It only checks the supported root-level README, .gitignore and license names. It does not recurse, follow symlinks, or validate file contents. No filesystem mutation occurs.
